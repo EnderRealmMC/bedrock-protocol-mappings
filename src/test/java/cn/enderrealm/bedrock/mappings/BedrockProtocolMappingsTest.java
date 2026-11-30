@@ -43,7 +43,11 @@ class BedrockProtocolMappingsTest {
         assertEquals("v291", BedrockProtocolMappings.findByProtocolVersion(291).getFirst().codecId());
         assertEquals(1, BedrockProtocolMappings.findByProtocolVersion(2168).size());
         assertEquals(1, BedrockProtocolMappings.findByProtocolVersion(2169).size());
-        assertEquals(74, BedrockProtocolMappings.getAllVersions().size());
+        assertEquals(2259, BedrockProtocolMappings.findProtocolVersion("26.70").orElseThrow());
+        assertEquals(2259, BedrockProtocolMappings.findProtocolVersion("1.26.70").orElseThrow());
+        assertEquals("v2259", BedrockProtocolMappings.findByProtocolVersion(2259).getFirst().codecId());
+        assertEquals("26.70", BedrockProtocolMappings.findByProtocolVersion(2259).getFirst().canonicalVersion());
+        assertEquals(75, BedrockProtocolMappings.getAllVersions().size());
     }
 
     /**
